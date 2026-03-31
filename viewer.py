@@ -5,7 +5,7 @@ TrueCoach local viewer.
 Usage:
     python viewer.py
 
-Opens http://localhost:8765 in your browser. No pip dependencies needed.
+Opens http://localhost:8765 in your browser.
 """
 
 import glob
@@ -13,6 +13,12 @@ import json
 import os
 import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
+
+from cryptography.fernet import Fernet
+from dotenv import load_dotenv
+
+load_dotenv()
+_fernet = Fernet(os.environ["DATA_ENCRYPTION_KEY"].encode())
 
 PORT = 8765
 
@@ -324,16 +330,16 @@ def _load_data():
     for path in sorted(glob.glob(os.path.join(output_dir, "*.json"))):
         if os.path.basename(path) == "exercise_history.json":
             continue
-        with open(path, encoding="utf-8") as f:
-            workouts.extend(json.load(f))
+        with open(path, "rb") as f:
+            workouts.extend(json.loads(_fernet.decrypt(f.read())))
 
     workouts.sort(key=lambda w: (w.get("due") or w.get("created_at") or ""), reverse=True)
 
     exercise_history = []
     hist_path = os.path.join(output_dir, "exercise_history.json")
     if os.path.exists(hist_path):
-        with open(hist_path, encoding="utf-8") as f:
-            exercise_history = json.load(f)
+        with open(hist_path, "rb") as f:
+            exercise_history = json.loads(_fernet.decrypt(f.read()))
         for ex in exercise_history:
             ex["occurrences"] = list(reversed(ex.get("occurrences") or []))
 

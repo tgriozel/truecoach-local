@@ -13,6 +13,9 @@ import json
 import os
 from collections import defaultdict
 
+from cryptography.fernet import Fernet
+
+from config import DATA_ENCRYPTION_KEY
 from scraper.models import ExerciseHistory, Workout
 
 
@@ -39,5 +42,7 @@ def export(
 
 
 def _write_json(path: str, data: object) -> None:
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2, default=str)
+    plaintext = json.dumps(data, ensure_ascii=False, indent=2, default=str).encode("utf-8")
+    encrypted = Fernet(DATA_ENCRYPTION_KEY.encode()).encrypt(plaintext)
+    with open(path, "wb") as f:
+        f.write(encrypted)
