@@ -1,4 +1,4 @@
-# truecoach-scraper
+# truecoach-local
 
 Scrapes the full workout history of a TrueCoach user and exports it to JSON, then lets you browse and search it locally.
 
@@ -9,7 +9,7 @@ Scrapes the full workout history of a TrueCoach user and exports it to JSON, the
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # fill in TRUECOACH_EMAIL and TRUECOACH_PASSWORD
+cp .env.example .env          # fill in the vars
 python main.py
 ```
 
