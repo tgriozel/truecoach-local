@@ -8,9 +8,9 @@ Scrapes the full workout history of a TrueCoach user and exports it to JSON, the
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 cp .env.example .env          # fill in the vars
-python main.py
+python3 main.py
 ```
 
 Output is written to `output/` — one JSON file per year (e.g. `2024.json`) and `exercise_history.json`.
@@ -18,7 +18,7 @@ Output is written to `output/` — one JSON file per year (e.g. `2024.json`) and
 ### 2. Browse your data
 
 ```bash
-python viewer.py              # opens http://localhost:8765 in your browser
+python3 viewer.py              # opens http://localhost:8765 in your browser
 ```
 
 The viewer has two tabs:
